@@ -61,7 +61,8 @@ $ext = array('gd', 'mbstring', 'mysqli', 'openssl', 'fileinfo', 'exif', 'curl');
   <h2 class="h2_frm">설치·점검 · 샘플 데이터</h2>
   <div class="local_desc01 local_desc">
     <p><b>설치·점검 실행</b>: SNS 테이블·게시판(feed·talk·qna·pick)·테마·환경설정을 맞춥니다. 몇 번 실행해도 같은 결과이며, 관리자가 바꾼 분류는 유지됩니다. 새 버전을 올린 뒤에도 한 번 실행하세요.</p>
-    <p><b>샘플 데이터</b>: 시험 회원 8명과 글·댓글·투표·기록·배너를 넣습니다(한 번만). 시험 계정 비밀번호는 <code>plugin/bsns/seed.php</code> 의 <code>BSNS_SEED_PASSWORD</code>입니다. <b>정식 오픈 전에는 시험 회원을 지우세요</b>(회원관리에서 tester·soyun 등).</p>
+    <p><b>샘플 데이터</b>: 시험 회원 8명(soyun · lumi · hari · dawon · minji · grace · jiho · tester)과 글·댓글·투표·기록·배너를 넣습니다(한 번만). <b>정식 오픈 전에는 시험 회원을 지우세요</b>(회원관리).</p>
+    <?php if ($seeded && $is_admin === 'super' && bsns_cfg('seed_password')) { ?><p>시험 계정 비밀번호(최고관리자에게만 보임): <code><?php echo bsns_h(bsns_cfg('seed_password')); ?></code></p><?php } ?>
   </div>
   <form method="post" style="display:inline"><input type="hidden" name="token" value=""><input type="hidden" name="mode" value="install"><input type="submit" value="설치·점검 실행" class="btn_submit"></form>
   <form method="post" style="display:inline" onsubmit="return confirm('샘플 데이터(시험 회원·글)를 넣을까요?');"><input type="hidden" name="token" value=""><input type="hidden" name="mode" value="seed"><input type="submit" value="<?php echo $seeded ? '샘플 데이터 들어 있음(' . substr($seeded, 0, 10) . ')' : '샘플 데이터 넣기'; ?>" class="btn btn_02"<?php echo $seeded ? ' disabled' : ''; ?>></form>

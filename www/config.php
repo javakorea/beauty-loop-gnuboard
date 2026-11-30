@@ -34,6 +34,7 @@ define('G5_COLLECT_QUERY', false);
 // DB에 테이블 생성 시 테이블의 기본 스토리지 엔진을 설정할 수 있습니다.
 // InnoDB 또는 MyISAM 으로 설정 가능합니다.
 // 빈값으로 두면 DB 버전이나 호스팅사 정책의 기본값에 따라 설정됩니다.
+// 2026-11-30 팀모카(teammoca) 수정 — G5_DB_ENGINE 을 InnoDB, G5_DB_CHARSET 을 utf8mb4 로 바꿈. 원본: 그누보드 5.6.57 config.php (LGPL-2.1, LICENSE.txt)
 define('G5_DB_ENGINE', 'InnoDB');
 
 // Set Database table default Charset

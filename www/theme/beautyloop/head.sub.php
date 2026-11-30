@@ -1,4 +1,5 @@
 <?php
+// 2026-11-30 팀모카(teammoca) 수정 — 반응형 viewport 를 항상 출력, 공유 미리보기(og)·CSRF 토큰 meta·테마 CSS/JS 추가. 원본: 그누보드 5.6.57 theme/basic/head.sub.php (LGPL-2.1, LICENSE.txt)
 // 이 파일은 새로운 파일 생성시 반드시 포함되어야 함
 if (!defined('_GNUBOARD_')) exit; // 개별 페이지 접근 불가
 

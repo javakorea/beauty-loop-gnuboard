@@ -4,12 +4,23 @@
  * 부르는 곳: scripts/seed.php(CLI) · 관리자 › 뷰티 SNS › SNS 설정 › [샘플 데이터 넣기] · 배포 일회용 실행기
  *
  * 시험 계정(모두 같은 비밀번호 — 운영 전에 관리자 › 회원관리에서 삭제하거나 비밀번호를 바꾼다)
- *   soyun · lumi · hari · dawon · minji · grace · jiho · tester   비밀번호: BSNS_SEED_PASSWORD
+ *   soyun · lumi · hari · dawon · minji · grace · jiho · tester
+ * 비밀번호는 소스에 적지 않는다: 로컬은 config/local.env 의 BSNS_SEED_PASSWORD(scripts/_bootstrap.php 가 상수로 넘김),
+ * 없으면 무작위로 만들어 SNS 설정(seed_password)에 남기고 관리자 › 뷰티 SNS › SNS 설정에서 최고관리자에게만 보여 준다.
  * 한 번만 넣는다(설정 seeded). 다시 넣으려면 seed 글을 지우고 bsns_seed(…, true).
  */
 if (!defined('_GNUBOARD_')) exit;
 
-define('BSNS_SEED_PASSWORD', 'beauty1234!');
+function bsns_seed_password()
+{
+    if (defined('BSNS_SEED_PASSWORD') && BSNS_SEED_PASSWORD !== '') return BSNS_SEED_PASSWORD;
+    $pw = bsns_cfg('seed_password');
+    if (!$pw) {
+        $pw = 'bl-' . bin2hex(random_bytes(5));
+        bsns_set_cfg('seed_password', $pw);
+    }
+    return $pw;
+}
 
 /** NOT NULL·기본값 없는 컬럼을 빈 값으로 채워 넣는 insert(호스팅 DB 가 strict 모드여도 들어가게) */
 function bsns_seed_insert($table, $fields)
@@ -42,7 +53,7 @@ function bsns_seed_member($id, $nick, $skin, $bio, $avatar, $days_ago)
     if (!empty($old['mb_id'])) return;
     $t = bsns_seed_time($days_ago);
     bsns_seed_insert($g5['member_table'], array(
-        'mb_id' => $id, 'mb_password' => get_encrypt_string(BSNS_SEED_PASSWORD), 'mb_name' => $nick, 'mb_nick' => $nick,
+        'mb_id' => $id, 'mb_password' => get_encrypt_string(bsns_seed_password()), 'mb_name' => $nick, 'mb_nick' => $nick,
         'mb_nick_date' => substr($t, 0, 10), 'mb_email' => $id . '@beautysns.test', 'mb_level' => 2, 'mb_profile' => $bio, 'mb_1' => $skin,
         'mb_datetime' => $t, 'mb_today_login' => bsns_seed_time(mt_rand(0, 30) / 10), 'mb_ip' => '127.0.0.1', 'mb_login_ip' => '127.0.0.1',
         'mb_email_certify' => $t, 'mb_open' => 1, 'mb_open_date' => substr($t, 0, 10), 'mb_mailling' => 0, 'mb_sms' => 0, 'mb_point' => 0,
@@ -306,6 +317,7 @@ function bsns_seed($say = null, $force = false)
     $say('신고 2건(광고 글)');
 
     bsns_set_cfg('seeded', G5_TIME_YMDHIS);
-    $say('샘플 데이터 끝 — 시험 계정 비밀번호: plugin/bsns/seed.php 의 BSNS_SEED_PASSWORD');
+    bsns_set_cfg('seed_password', bsns_seed_password()); // 관리자 화면에서 확인용(최고관리자만)
+    $say('샘플 데이터 끝 — 시험 계정 비밀번호는 관리자 › 뷰티 SNS › SNS 설정에서 확인');
     return true;
 }

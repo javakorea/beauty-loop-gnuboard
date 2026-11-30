@@ -12,3 +12,6 @@
 *.tmp
 /config/ftp.netrc
 /config/*.netrc
+
+# 내부 문서(제안서 등) — 공개 저장소에 올리지 않는다
+/docs-private/

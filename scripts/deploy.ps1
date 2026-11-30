@@ -4,14 +4,15 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1 -Setup -Seed (+ 시험 계정·샘플 데이터)
 # -Setup 은 그누보드 설치(/install)가 끝난 서버에서만 동작한다(설치 화면은 DB 비밀번호를 사람이 넣는다).
 # 필요: config\ftp.netrc (machine <FTP 호스트> login <아이디> password <비밀번호> — git 에 올리지 않는다)
-#       config\local.env 의 BSNS_DEPLOY_HOST(기본 mocaphp.mycafe24.com) · BSNS_DEPLOY_URL(기본 https://<호스트>)
+#       config\local.env 의 BSNS_DEPLOY_HOST(FTP 호스트, 필수) · BSNS_DEPLOY_URL(기본 https://<호스트>) · BSNS_DEPLOY_DIR(기본 /)
 # 파일 1,500여 개를 낱개로 올리면 FTP 연결이 수백 번 열려 호스팅사가 IP 를 막을 수 있어 이렇게 한다.
 param([switch]$NoInstall, [switch]$Setup, [switch]$Seed)
 . "$PSScriptRoot\common.ps1"
 
 $netrc = Join-Path $Root 'config\ftp.netrc'
 if (-not (Test-Path $netrc)) { Write-Host "config\ftp.netrc 가 없습니다." -ForegroundColor Red; exit 1 }
-$ftpHost = Get-Cfg 'BSNS_DEPLOY_HOST' 'mocaphp.mycafe24.com'
+$ftpHost = Get-Cfg 'BSNS_DEPLOY_HOST' ''
+if (-not $ftpHost) { Write-Host "config\local.env 에 BSNS_DEPLOY_HOST=<FTP 호스트> 를 적어 주세요." -ForegroundColor Red; exit 1 }
 $ftpDir  = Get-Cfg 'BSNS_DEPLOY_DIR' '/'
 $siteUrl = (Get-Cfg 'BSNS_DEPLOY_URL' "https://$ftpHost").TrimEnd('/')
 

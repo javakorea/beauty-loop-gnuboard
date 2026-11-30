@@ -20,7 +20,8 @@ if (-not (Test-Path $EnvFile)) {
         "BSNS_DB_PASS=$(New-RandomSecret 24)",
         "BSNS_ADMIN_ID=admin",
         "BSNS_ADMIN_PASS=$(New-RandomSecret 14)",
-        "BSNS_ADMIN_EMAIL=admin@beautysns.test"
+        "BSNS_ADMIN_EMAIL=admin@beautysns.test",
+        "BSNS_SEED_PASSWORD=$(New-RandomSecret 10)"
     )
     [System.IO.File]::WriteAllLines($EnvFile, $lines, (New-Object System.Text.UTF8Encoding($false)))
     Write-Host "config\local.env 생성"
@@ -74,4 +75,4 @@ if (-not $NoSeed) {
     if ($LASTEXITCODE -ne 0) { throw "seed.php 실패" }
 }
 Write-Host ""
-Write-Host "설치 끝 — http://${WebBind}:$WebPort/  (관리자 계정은 config\local.env 의 BSNS_ADMIN_ID / BSNS_ADMIN_PASS)"
+Write-Host "설치 끝 — http://${WebBind}:$WebPort/  (관리자: config\local.env 의 BSNS_ADMIN_ID / BSNS_ADMIN_PASS, 시험 회원 비밀번호: BSNS_SEED_PASSWORD)"

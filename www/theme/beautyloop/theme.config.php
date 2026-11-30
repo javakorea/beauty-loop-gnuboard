@@ -1,4 +1,5 @@
 <?php
+// 2026-11-30 팀모카(teammoca) 수정 — G5_THEME_DEVICE 를 pc(반응형 단일)로, 스킨 기본값 변경. 원본: 그누보드 5.6.57 theme/basic/theme.config.php (LGPL-2.1, LICENSE.txt)
 if (!defined('_GNUBOARD_')) exit; // 개별 페이지 접근 불가
 
 /*

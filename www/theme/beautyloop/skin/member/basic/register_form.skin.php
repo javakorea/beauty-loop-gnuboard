@@ -1,4 +1,5 @@
 <?php
+// 2026-11-30 팀모카(teammoca) 수정 — 피부 타입(mb_1) 선택 칸 추가. 원본: 그누보드 5.6.57 theme/basic/skin/member/basic/register_form.skin.php (LGPL-2.1, LICENSE.txt)
 if (!defined('_GNUBOARD_')) exit; // 개별 페이지 접근 불가
 
 // add_stylesheet('css 구문', 출력순서); 숫자가 작을 수록 먼저 출력됨

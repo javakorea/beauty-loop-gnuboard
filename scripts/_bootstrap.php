@@ -25,6 +25,7 @@ $_SERVER['REMOTE_ADDR'] = '127.0.0.1';
 $_SERVER['HTTP_USER_AGENT'] = 'bsns-cli';
 $_SERVER['REQUEST_METHOD'] = 'GET';
 
+if (!empty($env['BSNS_SEED_PASSWORD'])) define('BSNS_SEED_PASSWORD', $env['BSNS_SEED_PASSWORD']);
 chdir($root . '/www');
 $g5_path = array();
 include_once $root . '/www/common.php';

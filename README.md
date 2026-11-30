@@ -1,5 +1,7 @@
 # 뷰티루프 — 그누보드5 기반 뷰티·자기관리 SNS 커뮤니티
 
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/javakorea)
+
 그누보드 5.6.57(PHP + MariaDB/MySQL) 위에 SNS 기능(피드·팔로우·좋아요·북마크·투표·답변 채택·신고·알림·기록·챌린지)을
 **플러그인 + 테마 + hook** 으로 얹은 반응형 커뮤니티입니다. 그누보드 원본 파일은 `config.php` 두 줄(InnoDB·utf8mb4)만 바꿨습니다.
 
@@ -7,7 +9,6 @@
 |---|---|
 | [docs/운영매뉴얼.md](docs/운영매뉴얼.md) | 관리자용 — 회원·게시글·신고·카테고리·공지·배너·챌린지·통계 |
 | [docs/호스팅-배포.md](docs/호스팅-배포.md) | PHP 호스팅(예: cafe24)에 올리는 법, 업데이트·백업 |
-| [docs/제안서-초안.md](docs/제안서-초안.md) | 의뢰인 제출용 제안서 초안 |
 
 ## 1. 구성
 
@@ -47,7 +48,7 @@ powershell -ExecutionPolicy Bypass -File scripts\stop.ps1      # 내리기
 
 - 포트: 웹 8095 · DB 3307(`config/local.env` 의 `BSNS_WEB_PORT` · `BSNS_DB_PORT` 로 바꿈). 웹은 127.0.0.1 에만 열립니다.
 - `setup.ps1` 이 `config/local.env` 에 DB·관리자 비밀번호를 무작위로 만듭니다. **관리자 계정 = `BSNS_ADMIN_ID` / `BSNS_ADMIN_PASS`.**
-- 시험 회원 8명(soyun · lumi · hari · dawon · minji · grace · jiho · tester)의 비밀번호는 `www/plugin/bsns/seed.php` 의 `BSNS_SEED_PASSWORD` 입니다.
+- 시험 회원 8명(soyun · lumi · hari · dawon · minji · grace · jiho · tester)의 비밀번호는 `config/local.env` 의 `BSNS_SEED_PASSWORD`(setup.ps1 이 무작위로 만듦)이며, 관리자 › 뷰티 SNS › SNS 설정에도 최고관리자에게만 보입니다. 소스에는 비밀번호가 없습니다.
 - 내장 서버(PHP `-S`)는 `.htaccess` 를 읽지 않아 `scripts/router.php` 가 `data/session` · 로그 · 실행 파일을 막습니다(호스팅의 Apache 에서는 그누보드의 `data/.htaccess` 가 같은 일을 합니다).
 - 로그: `logs/php-server.log` · `logs/php-error.log` · `logs/mariadb.err`
 
@@ -90,3 +91,14 @@ powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1 -Setup -Seed    # �
 - 업로드: SNS 게시판은 이미지(JPG·PNG·WebP·GIF)만 — 확장자·MIME(fileinfo)·이미지 해석(getimagesize)을 모두 확인,
   기록·배너 사진은 GD 로 다시 인코딩해 저장(숨은 코드·EXIF 위치정보 제거, 회전값 반영), 파일명은 무작위
 - 이미지: 카드용 썸네일(그누보드 thumbnail) + `loading="lazy"`
+
+## 7. 라이선스
+
+팀모카가 새로 작성한 코드는 [MIT](LICENSE), 그누보드5 와 그것을 바탕으로 고친 파일은 LGPL-2.1 입니다 — [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## 후원
+
+이 프로젝트가 도움이 되셨다면 후원으로 개발을 응원해 주세요. 후원금은 유지보수와 새 기능 개발에 쓰입니다.
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/javakorea)
+→ <https://github.com/sponsors/javakorea>
