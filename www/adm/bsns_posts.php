@@ -83,7 +83,7 @@ $qstr_base = http_build_query(array_filter(array('fbo' => $f_bo, 'ftype' => $f_t
     <tbody>
     <?php foreach ($list as $i => $row) {
         $key = $row['bo_table'] . ':' . $row['wr_id'];
-        $url = get_pretty_url($row['bo_table'], $row['wr_parent']) . ($row['wr_is_comment'] ? '#c_' . $row['wr_id'] : ''); ?>
+        $url = bsns_url($row['bo_table'], $row['wr_parent']) . ($row['wr_is_comment'] ? '#c_' . $row['wr_id'] : ''); ?>
     <tr class="bg<?php echo $i % 2; ?>">
       <td class="td_chk"><input type="checkbox" name="chk[]" value="<?php echo bsns_h($key); ?>" id="chk_<?php echo $i; ?>"></td>
       <td class="td_category"><?php echo get_text($boards[$row['bo_table']]['bo_subject']); ?></td>

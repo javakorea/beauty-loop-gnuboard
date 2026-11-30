@@ -72,6 +72,11 @@ function bsns_h($s)
 {
     return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 }
+/** 글·게시판 주소(날것) — get_pretty_url 은 HTML 용으로 & 를 &amp; 로 내주므로, 값으로 들고 다니다 출력할 때 bsns_h 로 한 번만 이스케이프하도록 되돌린다 */
+function bsns_url($bo_table, $wr_id = '', $qs = '')
+{
+    return str_replace('&amp;', '&', get_pretty_url($bo_table, $wr_id, $qs));
+}
 function bsns_len($s)
 {
     return mb_strlen((string) $s, 'UTF-8');
@@ -372,7 +377,7 @@ function bsns_noti_url($row)
 {
     if ($row['no_type'] === 'follow') return bsns_profile_url($row['actor_id']);
     if ($row['bo_table'] && $row['wr_id']) {
-        $url = get_pretty_url($row['bo_table'], $row['wr_id']);
+        $url = bsns_url($row['bo_table'], $row['wr_id']);
         return $row['co_id'] ? $url . '#c_' . (int) $row['co_id'] : $url;
     }
     return BSNS_URL . '/noti.php';
@@ -886,7 +891,7 @@ function bsns_prepare_cards($rows, $viewer = '', $opt = array())
             'images' => $opt['images'] && $row['wr_file'] ? bsns_post_images($row['bo_table'], $row['wr_id'], $opt['images']) : array(),
             'poll' => in_array($row['bo_table'], bsns_poll_boards(), true) ? bsns_poll_get($row['bo_table'], $row['wr_id'], $viewer) : null,
             'accepted' => (bool) $accept,
-            'url' => get_pretty_url($row['bo_table'], $row['wr_id']),
+            'url' => bsns_url($row['bo_table'], $row['wr_id']),
             'comments' => $comments,
             'is_mine' => $viewer !== '' && $viewer === $row['mb_id'],
             'can_edit' => ($viewer !== '' && $viewer === $row['mb_id']) || $is_admin === 'super',

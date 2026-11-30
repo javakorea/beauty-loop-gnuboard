@@ -33,7 +33,7 @@ $me = $person['mb_id'];
   <?php if ($comments) { ?>
   <ul class="noti-list">
     <?php foreach ($comments as $c) { ?>
-    <li><a href="<?php echo bsns_h(get_pretty_url($c['bo_table'], $c['wr_parent'])); ?>#c_<?php echo (int) $c['wr_id']; ?>">
+    <li><a href="<?php echo bsns_h(bsns_url($c['bo_table'], $c['wr_parent'])); ?>#c_<?php echo (int) $c['wr_id']; ?>">
       <span class="noti-icon"><i class="fa fa-comment-o" aria-hidden="true"></i></span>
       <span class="noti-text"><?php echo get_text(cut_str(strip_tags($c['wr_content']), 80)); ?><small><?php echo bsns_h(bsns_board_label($c['bo_table'])); ?> · <?php echo get_text(cut_str($c['wr_subject'], 30)); ?> · <?php echo bsns_h(bsns_ago($c['wr_datetime'])); ?></small></span>
     </a></li>

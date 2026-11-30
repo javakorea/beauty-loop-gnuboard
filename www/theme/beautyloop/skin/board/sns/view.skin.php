@@ -22,7 +22,7 @@ $bl_content = bsns_linkify_tags($view['content']); // conv_content 로 이미 �
       <a href="<?php echo bsns_h($bl_profile); ?>"><strong><?php echo get_text($bl_card['nick']); ?></strong></a>
       <small><time datetime="<?php echo date('c', strtotime($view['wr_datetime'])); ?>"><?php echo bsns_h($bl_card['ago']); ?></time> · 조회 <?php echo number_format($view['wr_hit']); ?><?php if ($bl_card['skin_type']) { ?> · <?php echo bsns_h($bl_card['skin_type']); ?> 피부<?php } ?></small>
     </div>
-    <?php if ($view['ca_name'] !== '') { ?><a class="category" href="<?php echo bsns_h(get_pretty_url($bo_table, '', 'sca=' . urlencode($view['ca_name']))); ?>"><?php echo bsns_h($view['ca_name']); ?></a><?php } ?>
+    <?php if ($view['ca_name'] !== '') { ?><a class="category" href="<?php echo bsns_h(bsns_url($bo_table, '', 'sca=' . urlencode($view['ca_name']))); ?>"><?php echo bsns_h($view['ca_name']); ?></a><?php } ?>
     <?php if ($viewer && $viewer !== $view['mb_id']) { $bl_following = bsns_is_following($viewer, $view['mb_id']); ?>
     <button class="pill follow-btn" type="button" data-action="follow" data-mb="<?php echo bsns_h($view['mb_id']); ?>" aria-pressed="<?php echo $bl_following ? 'true' : 'false'; ?>"><?php echo $bl_following ? '팔로잉' : '팔로우'; ?></button>
     <?php } ?>
@@ -60,7 +60,7 @@ $bl_content = bsns_linkify_tags($view['content']); // conv_content 로 이미 �
     </button>
     <a href="#bo_vc"><i class="fa fa-comment-o" aria-hidden="true"></i> <?php echo number_format($view['wr_comment']); ?></a>
     <button type="button" data-action="save" aria-pressed="<?php echo $bl_card['saved'] ? 'true' : 'false'; ?>"><i class="fa <?php echo $bl_card['saved'] ? 'fa-bookmark' : 'fa-bookmark-o'; ?>" aria-hidden="true"></i><span class="label"> <?php echo $bl_card['saved'] ? '저장됨' : '저장'; ?></span></button>
-    <button type="button" data-action="share" data-url="<?php echo bsns_h(get_pretty_url($bo_table, $view['wr_id'])); ?>" data-title="<?php echo bsns_h($view['wr_subject']); ?>"><i class="fa fa-share-alt" aria-hidden="true"></i><span class="label"> 공유</span></button>
+    <button type="button" data-action="share" data-url="<?php echo bsns_h(bsns_url($bo_table, $view['wr_id'])); ?>" data-title="<?php echo bsns_h($view['wr_subject']); ?>"><i class="fa fa-share-alt" aria-hidden="true"></i><span class="label"> 공유</span></button>
     <span class="spacer"></span>
     <?php if ($update_href) { ?><a class="subtle" href="<?php echo $update_href; ?>">수정</a><?php } ?>
     <?php if ($delete_href) { ?><a class="subtle danger" href="<?php echo $delete_href; ?>" onclick="del(this.href); return false;">삭제</a><?php } ?>

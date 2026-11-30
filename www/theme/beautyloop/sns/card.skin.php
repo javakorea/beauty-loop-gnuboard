@@ -12,7 +12,7 @@ $img_count = count($c['images']);
       <a href="<?php echo bsns_h($profile); ?>"><strong><?php echo get_text($c['nick']); ?></strong></a>
       <small><time datetime="<?php echo bsns_h(date('c', strtotime($c['datetime']))); ?>"><?php echo bsns_h($c['ago']); ?></time><?php if ($c['skin_type']) { ?> · <?php echo bsns_h($c['skin_type']); ?> 피부<?php } ?></small>
     </div>
-    <a class="category" href="<?php echo bsns_h(get_pretty_url($c['bo_table'], '', $c['ca_name'] !== '' ? 'sca=' . urlencode($c['ca_name']) : '')); ?>">
+    <a class="category" href="<?php echo bsns_h(bsns_url($c['bo_table'], '', $c['ca_name'] !== '' ? 'sca=' . urlencode($c['ca_name']) : '')); ?>">
       <?php echo bsns_h($c['board']); ?><?php if ($c['ca_name'] !== '') { ?> · <?php echo bsns_h($c['ca_name']); ?><?php } ?>
     </a>
   </header>

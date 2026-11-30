@@ -64,7 +64,7 @@ echo bsns_admin_flash();
     <?php foreach ($groups as $g) { $p = $g['post']; ?>
     <tr>
       <td class="td_left bsns-preview">
-        <?php if ($p) { $url = get_pretty_url($g['bo_table'], $p['wr_parent']) . ($p['wr_is_comment'] ? '#c_' . $p['wr_id'] : ''); ?>
+        <?php if ($p) { $url = bsns_url($g['bo_table'], $p['wr_parent']) . ($p['wr_is_comment'] ? '#c_' . $p['wr_id'] : ''); ?>
         <span class="bsns-badge"><?php echo bsns_h(bsns_board_label($g['bo_table'])); ?> · <?php echo $p['wr_is_comment'] ? '댓글' : '글'; ?></span>
         <a href="<?php echo bsns_h($url); ?>" target="_blank"><?php echo $p['wr_is_comment'] ? get_text(cut_str(strip_tags($p['wr_content']), 60)) : get_text($p['wr_subject']); ?></a>
         <small>작성자 <?php echo get_text($p['wr_name']); ?> (<?php echo bsns_h($p['mb_id']); ?>) · <?php echo get_text(cut_str(strip_tags($p['wr_content']), 80)); ?></small>
