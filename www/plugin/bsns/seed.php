@@ -45,8 +45,9 @@ function bsns_seed_member($id, $nick, $skin, $bio, $avatar, $days_ago)
         'mb_id' => $id, 'mb_password' => get_encrypt_string(BSNS_SEED_PASSWORD), 'mb_name' => $nick, 'mb_nick' => $nick,
         'mb_nick_date' => substr($t, 0, 10), 'mb_email' => $id . '@beautysns.test', 'mb_level' => 2, 'mb_profile' => $bio, 'mb_1' => $skin,
         'mb_datetime' => $t, 'mb_today_login' => bsns_seed_time(mt_rand(0, 30) / 10), 'mb_ip' => '127.0.0.1', 'mb_login_ip' => '127.0.0.1',
-        'mb_email_certify' => $t, 'mb_open' => 1, 'mb_open_date' => substr($t, 0, 10), 'mb_mailling' => 0, 'mb_sms' => 0, 'mb_point' => 100,
+        'mb_email_certify' => $t, 'mb_open' => 1, 'mb_open_date' => substr($t, 0, 10), 'mb_mailling' => 0, 'mb_sms' => 0, 'mb_point' => 0,
     ));
+    insert_point($id, 100, '회원가입 축하', '@member', $id, '회원가입'); // 포인트 내역에도 남게(그누보드 가입과 같게)
     if ($avatar && is_file($avatar)) {
         $dir = G5_DATA_PATH . '/member_image/' . substr($id, 0, 2);
         if (!is_dir($dir)) { @mkdir($dir, G5_DIR_PERMISSION, true); @chmod($dir, G5_DIR_PERMISSION); }

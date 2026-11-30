@@ -781,6 +781,13 @@ function bsns_feed_query($o)
             $boards = empty($b['bo_table']) ? array() : array($b['bo_table'] => $b);
         }
     }
+    // 보는 사람이 읽을 수 없는 게시판(관리자가 목록·읽기 레벨을 올린 게시판)은 피드에서 뺀다
+    global $member, $is_member;
+    $lv = !empty($is_member) && isset($member['mb_level']) ? (int) $member['mb_level'] : 1;
+    foreach ($boards as $bo => $b) {
+        $need = sql_fetch(" select bo_list_level, bo_read_level from {$g5['board_table']} where bo_table = '" . bsns_esc($bo) . "' ");
+        if ($lv < (int) $need['bo_list_level'] || $lv < (int) $need['bo_read_level']) unset($boards[$bo]);
+    }
     if (!$boards) return array();
     $parts = array();
     foreach ($boards as $bo => $b) {

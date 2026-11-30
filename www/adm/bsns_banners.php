@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($title === '') alert('제목을 입력하세요.');
     $pos = isset($positions[bsns_in('bn_position', 'post')]) ? bsns_in('bn_position', 'post') : 'rail';
     $link = bsns_in('bn_link', 'post');
-    if ($link !== '' && !preg_match('#^(https?://|/)#i', $link)) alert('링크는 http(s):// 또는 / 로 시작해야 합니다.');
+    if ($link !== '' && (!preg_match('#^(https?://|/)#i', $link) || in_array(substr($link, 0, 2), array('//', '/' . chr(92)), true))) alert('링크는 http(s):// 또는 / 로 시작해야 합니다(// 로 시작하는 주소는 안 됩니다).');
     $bg = preg_match('/^#[0-9a-f]{3,8}$/i', bsns_in('bn_bg', 'post')) ? bsns_in('bn_bg', 'post') : '';
     $dt = function ($v) { $v = str_replace('T', ' ', $v); return preg_match('/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/', $v) ? "'" . bsns_esc(strlen($v) === 10 ? $v . ' 00:00:00' : $v . ':00') . "'" : 'NULL'; };
     try { $img = isset($_FILES['bn_image']) ? bsns_save_upload_image($_FILES['bn_image'], 'banner', 5242880, 1600) : null; }
