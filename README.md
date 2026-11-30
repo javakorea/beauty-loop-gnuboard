@@ -2,6 +2,8 @@
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/javakorea)
 
+**데모:** <https://mocaphp.mycafe24.com/> (샘플 데이터가 들어 있는 시험 사이트)
+
 그누보드 5.6.57(PHP + MariaDB/MySQL) 위에 SNS 기능(피드·팔로우·좋아요·북마크·투표·답변 채택·신고·알림·기록·챌린지)을
 **플러그인 + 테마 + hook** 으로 얹은 반응형 커뮤니티입니다. 그누보드 원본 파일은 `config.php` 두 줄(InnoDB·utf8mb4)만 바꿨습니다.
 
