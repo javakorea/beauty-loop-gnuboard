@@ -1,0 +1,14 @@
+# 내려받은 압축 파일·실행 파일(다시 받으면 된다 — README 「다른 PC 로 옮기기」)
+/downloads/
+/runtime/
+# DB 데이터·로그·로컬 비밀값
+/data/
+/logs/
+/config/local.env
+# 그누보드 data(업로드·세션·dbconfig.php — DB 비밀번호가 들어 있다)
+/www/data/
+# 배포 묶음
+/dist/
+*.tmp
+/config/ftp.netrc
+/config/*.netrc
