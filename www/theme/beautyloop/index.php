@@ -11,10 +11,11 @@ if ($ca !== '' && !in_array($ca, bsns_categories(), true)) $ca = '';
 $viewer = $is_member ? $member['mb_id'] : '';
 $rows_per = max(4, (int) bsns_cfg('feed_page_rows', '8'));
 
-$rows = bsns_feed_query(array('tab' => $tab, 'ca' => $ca, 'viewer' => $viewer, 'limit' => $rows_per + 1));
+$now = G5_TIME_YMDHIS;
+$rows = bsns_feed_query(array('tab' => $tab, 'ca' => $ca, 'viewer' => $viewer, 'limit' => $rows_per + 1, 'now' => $now));
 $has_more = count($rows) > $rows_per;
 $cards = bsns_prepare_cards(array_slice($rows, 0, $rows_per), $viewer);
-$next = $has_more ? BSNS_URL . '/ajax/feed.php?' . http_build_query(array('tab' => $tab, 'ca' => $ca, 'offset' => $rows_per)) : '';
+$next = $has_more ? BSNS_URL . '/ajax/feed.php?' . http_build_query(array('tab' => $tab, 'ca' => $ca, 'offset' => $rows_per, 'now' => $now)) : '';
 
 $g5['title'] = '홈 피드';
 $bl_page = 'home';

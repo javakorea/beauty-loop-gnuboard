@@ -112,6 +112,14 @@ if ($config['cf_cert_use'] && ($config['cf_cert_simple'] || $config['cf_cert_ipi
                     <input type="text" name="mb_nick" value="<?php echo isset($member['mb_nick'])?get_text($member['mb_nick']):''; ?>" id="reg_mb_nick" required class="frm_input required nospace full_input" size="10" maxlength="20" placeholder="닉네임">
                     <span id="msg_mb_nick"></span>	                
 	            </li>
+	            <li>
+	                <label for="reg_mb_1">피부 타입(선택)</label>
+	                <select name="mb_1" id="reg_mb_1" class="frm_input full_input">
+	                    <option value="">선택 안 함</option>
+	                    <?php foreach (bsns_skin_types() as $bl_t) { ?><option value="<?php echo $bl_t; ?>"<?php echo (isset($member['mb_1']) && $member['mb_1'] === $bl_t) ? ' selected' : ''; ?>><?php echo $bl_t; ?></option><?php } ?>
+	                </select>
+	                <span class="frm_info">프로필과 글에 「건성 피부」처럼 보여요.</span>
+	            </li>
 	            <?php }  ?>
 	
 	            <li>

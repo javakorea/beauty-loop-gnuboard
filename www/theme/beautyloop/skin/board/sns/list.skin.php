@@ -10,10 +10,10 @@ $bl_sort = bsns_in('sort', 'get', 'latest') === 'popular' ? 'popular' : 'latest'
 $bl_sca = bsns_in('sca', 'get', '');
 $bl_stx = cut_str(bsns_in('stx', 'get', ''), 60, '');
 $per = max(4, (int) bsns_cfg('feed_page_rows', '8'));
-$rows = bsns_feed_query(array('tab' => $bl_sort, 'bo' => $bo_table, 'ca' => $bl_sca, 'q' => $bl_stx, 'viewer' => $viewer, 'limit' => $per + 1));
+$rows = bsns_feed_query(array('tab' => $bl_sort, 'bo' => $bo_table, 'ca' => $bl_sca, 'q' => $bl_stx, 'viewer' => $viewer, 'limit' => $per + 1, 'now' => G5_TIME_YMDHIS));
 $has_more = count($rows) > $per;
 $cards = bsns_prepare_cards(array_slice($rows, 0, $per), $viewer);
-$next = $has_more ? BSNS_URL . '/ajax/feed.php?' . http_build_query(array_filter(array('tab' => $bl_sort, 'bo' => $bo_table, 'ca' => $bl_sca, 'q' => $bl_stx, 'offset' => $per), 'strlen')) : '';
+$next = $has_more ? BSNS_URL . '/ajax/feed.php?' . http_build_query(array_filter(array('tab' => $bl_sort, 'bo' => $bo_table, 'ca' => $bl_sca, 'q' => $bl_stx, 'offset' => $per, 'now' => G5_TIME_YMDHIS), 'strlen')) : '';
 $bl_desc = array(
     'feed' => '사진과 함께 나의 루틴, 제품 후기, 메이크업을 나눠요.',
     'talk' => '주제별로 이야기를 나누고 투표로 생각을 모아요.',

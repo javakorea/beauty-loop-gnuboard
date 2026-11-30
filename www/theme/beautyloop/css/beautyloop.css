@@ -44,8 +44,8 @@ body.bl img { max-width: 100%; }
 .brand b { font: 16px/1 system-ui; vertical-align: top; margin-left: 5px; }
 .search-box { position: relative; max-width: 420px; width: 100%; }
 .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--muted); }
-.search-box input { width: 100%; border: 1px solid transparent; border-radius: 30px; background: var(--bg); padding: 10px 16px 10px 40px; height: auto; }
-.search-box input:focus { border-color: #e2b9c8; background: #fff; outline: none; box-shadow: 0 0 0 3px var(--soft); }
+body.bl .top .search-box input { width: 100%; border: 1px solid transparent; border-radius: 30px; background: var(--bg); padding: 10px 16px 10px 40px; height: auto; }
+body.bl .top .search-box input:focus { border-color: #e2b9c8; background: #fff; outline: none; box-shadow: 0 0 0 3px var(--soft); }
 .top-actions { display: flex; align-items: center; gap: 10px; justify-self: end; }
 .icon-btn { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 19px; color: var(--ink); }
 .icon-btn:hover { background: var(--soft); }
@@ -384,3 +384,13 @@ body.bl .pg_current { background: var(--accent); border-color: var(--accent); }
 body.bl .sound_only { position: absolute !important; }
 body.bl #container_title { display: none; }
 body.bl .win_desc { color: var(--muted); }
+
+/* 로그인 화면(그누보드 로그인은 사이트 머리 없이 상자만 그린다) — 로고와 한 줄 소개 */
+body.bl #mb_login { margin: 48px auto; padding: 0; border: 0; background: none; }
+body.bl .login-brand { text-align: center; margin-bottom: 18px; }
+body.bl .login-brand small { display: block; color: var(--muted); margin-top: 6px; font-size: 13px; }
+body.bl #mb_login .mbskin_box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+
+/* 그누보드 팝업레이어(관리자 › 팝업레이어관리) 상자 — 기본 폭 1200px 가 휴대폰에서 가로 넘침을 만들어 화면 폭에 맞춘다 */
+body.bl #hd_pop { width: auto !important; max-width: 100%; }
+@media (max-width: 640px) { body.bl .hd_pops { max-width: calc(100vw - 20px); left: 10px !important; } body.bl .hd_pops_con { max-width: 100%; height: auto !important; } }

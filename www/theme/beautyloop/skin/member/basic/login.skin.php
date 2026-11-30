@@ -7,6 +7,7 @@ add_stylesheet('<link rel="stylesheet" href="'.$member_skin_url.'/style.css">', 
 
 <!-- 로그인 시작 { -->
 <div id="mb_login" class="mbskin">
+    <p class="login-brand"><a class="brand" href="<?php echo G5_URL; ?>/">beauty<span>loop</span><b aria-hidden="true">✦</b></a><small><?php echo bsns_h(bsns_cfg('site_slogan')); ?></small></p>
     <div class="mbskin_box">
         <h1><?php echo $g5['title'] ?></h1>
         <div class="mb_log_cate">

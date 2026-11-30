@@ -11,7 +11,8 @@ function bsns_install($say = null)
     global $g5;
     if (!is_callable($say)) $say = function ($m) {};
     $p = G5_TABLE_PREFIX;
-$charset = 'DEFAULT CHARSET=' . (G5_DB_CHARSET === 'utf8mb4' ? 'utf8mb4' : 'utf8');
+// 그누보드 테이블과 같은 charset·collation(utf8mb4 → utf8mb4_unicode_ci). 다르면 조인 때 「Illegal mix of collations」가 난다
+$charset = 'DEFAULT CHARACTER SET ' . get_db_charset(G5_DB_CHARSET);
 $engine = 'ENGINE=InnoDB';
 
 /* 1) 테이블 */
@@ -85,6 +86,18 @@ $tables = array(
 ) $engine $charset",
 );
 foreach ($tables as $sql) sql_query($sql, true);
+// 이미 만들어진 테이블의 collation 이 그누보드 회원 테이블과 다르면 맞춘다(호스팅 DB 기본값이 달라도 안전하게)
+$base = sql_fetch(" select table_collation as c from information_schema.tables where table_schema = database() and table_name = '{$g5['member_table']}' ");
+if (!empty($base['c'])) {
+    $cs = explode('_', $base['c'])[0];
+    $r = sql_query(" select table_name as t, table_collation as c from information_schema.tables where table_schema = database() and table_name like '" . str_replace('_', '\_', $p) . "bsns\_%' ");
+    while ($row = sql_fetch_array($r)) {
+        if ($row['c'] !== $base['c']) {
+            sql_query(" alter table `{$row['t']}` convert to character set $cs collate {$base['c']} ", true);
+            $say("collation 맞춤: {$row['t']} {$row['c']} → {$base['c']}");
+        }
+    }
+}
 $say('테이블 ' . count($tables) . '개 준비');
 
 /* 2) SNS 설정 기본값(이미 있으면 그대로) */
@@ -163,7 +176,7 @@ sql_query(" update `{$p}config` set
     cf_faq_skin = 'theme/basic', cf_mobile_faq_skin = 'theme/basic',
     cf_use_point = 1, cf_login_point = 0, cf_register_point = 100, cf_delay_sec = 5,
     cf_member_img_size = 3145728, cf_member_img_width = 240, cf_member_img_height = 240, cf_use_member_icon = 0,
-    cf_icon_level = 2, cf_register_level = 2, cf_use_recommend = 0, cf_use_email_certify = 0,
+    cf_icon_level = 2, cf_register_level = 2, cf_use_profile = 1, cf_use_recommend = 0, cf_use_email_certify = 0,
     cf_nick_modify = 30, cf_new_rows = 20, cf_page_rows = 15, cf_mobile_page_rows = 15,
     cf_image_extension = 'gif|jpg|jpeg|png|webp',
     cf_stipulation = '" . sql_real_escape_string($stip) . "', cf_privacy = '" . sql_real_escape_string($privacy) . "' ");

@@ -117,6 +117,20 @@ function bsns_ajax_guard($need_login = true)
     if ($need_login && !$is_member) bsns_fail('로그인이 필요합니다.', 401);
 }
 
+/** 관리자 처리 결과: 경고창(alert) 대신 다음 화면 위에 한 줄로 보여 준다 */
+function bsns_admin_done($msg, $url)
+{
+    set_session('ss_bsns_flash', $msg);
+    goto_url($url);
+}
+function bsns_admin_flash()
+{
+    $m = get_session('ss_bsns_flash');
+    if (!$m) return '';
+    set_session('ss_bsns_flash', '');
+    return '<div class="local_desc01 local_desc bsns-flash" role="status"><p><b>✔ ' . bsns_h($m) . '</b></p></div>';
+}
+
 /* ---------------------------------------------------------------------------
  * 설정(g5_bsns_config)
  * ------------------------------------------------------------------------- */
@@ -755,7 +769,9 @@ function bsns_feed_query($o)
 {
     global $g5;
     $o = array_merge(array('tab' => 'recommended', 'ca' => '', 'bo' => '', 'author' => '', 'q' => '', 'tag' => '',
-                            'saved_by' => '', 'liked_by' => '', 'offset' => 0, 'limit' => 8, 'viewer' => ''), $o);
+                            'saved_by' => '', 'liked_by' => '', 'offset' => 0, 'limit' => 8, 'viewer' => '', 'now' => ''), $o);
+    // 점수의 「지금」을 첫 화면 시각으로 고정한다 — 무한 스크롤 도중 순서가 바뀌어 같은 글이 두 번 나오지 않게
+    $now = preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $o['now']) ? $o['now'] : G5_TIME_YMDHIS;
     $boards = bsns_boards();
     if ($o['bo'] !== '') {
         if (isset($boards[$o['bo']])) $boards = array($o['bo'] => $boards[$o['bo']]);
@@ -791,11 +807,12 @@ function bsns_feed_query($o)
         $where[] = " t.mb_id in ('" . implode("','", array_map('bsns_esc', $following)) . "') ";
     }
     $engagement = " (t.wr_good * 3 + t.wr_comment * 2 + least(t.wr_hit, 500) * 0.05) ";
-    $age_h = " greatest(timestampdiff(hour, t.wr_datetime, now()), 0) ";
+    $age_h = " greatest(timestampdiff(hour, t.wr_datetime, '" . bsns_esc($now) . "'), 0) ";
+    if ($o['tab'] !== 'latest') $where[] = " t.wr_datetime <= '" . bsns_esc($now) . "' "; // 첫 화면 뒤에 올라온 글은 다음 새로고침에
     switch ($o['tab']) {
         case 'popular':
             // 반응(좋아요×3 + 댓글×2 + 조회×0.05)을 2주 단위로 완만하게 줄인 점수
-            $order = " ($engagement / pow(1 + $age_h / 336, 0.5)) desc, t.wr_datetime desc ";
+            $order = " ($engagement / pow(1 + $age_h / 336, 0.5)) desc, t.wr_datetime desc, t.wr_id desc ";
             break;
         case 'recommended':
             // 새로움 + 반응 + 팔로우한 사람(×1.6) + 내가 좋아요한 분류(×1.3)
@@ -808,7 +825,7 @@ function bsns_feed_query($o)
                 if ($r) while ($row = sql_fetch_array($r)) $cats[] = bsns_esc($row['ca_name']);
                 if ($cats) $boost .= " * if(t.ca_name in ('" . implode("','", $cats) . "'), 1.3, 1) ";
             }
-            $order = " (($engagement + 4) / pow($age_h + 2, 0.9) * $boost) desc, t.wr_datetime desc ";
+            $order = " (($engagement + 4) / pow($age_h + 2, 0.9) * $boost) desc, t.wr_datetime desc, t.wr_id desc ";
             break;
         default:
             $order = ' t.wr_datetime desc, t.wr_id desc ';

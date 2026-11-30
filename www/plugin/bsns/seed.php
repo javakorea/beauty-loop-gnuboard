@@ -147,7 +147,7 @@ function bsns_seed($say = null, $force = false)
 
     /* 글 — 피드 */
     $P = array();
-    $P['f1'] = bsns_seed_post('feed', 'soyun', '스킨케어', '요즘 정착한 아침 보습 루틴', "세안 후 토너 한 겹, 수분 크림, 선크림 순서로 가볍게 마무리해요.\n토너는 손바닥으로 눌러 주듯 흡수시키는 게 포인트!\n여러분의 아침 루틴도 궁금해요 #아침루틴 #보습케어", array('photo-skincare-products', 'art-routine'), 0.15, 214);
+    $P['f1'] = bsns_seed_post('feed', 'soyun', '스킨케어', '요즘 정착한 아침 보습 루틴', "세안 후 토너 한 겹, 수분 크림, 선크림 순서로 가볍게 마무리해요.\n토너는 손바닥으로 눌러 주듯 흡수시키는 게 포인트!\n여러분의 아침 루틴도 궁금해요 #아침루틴 #보습케어", array('art-routine', 'photo-skincare-products'), 0.15, 214);
     $P['f2'] = bsns_seed_post('feed', 'lumi', '메이크업', '요즘 손이 가는 로즈 컬러 조합', "채도가 낮은 로즈 틴트에 살구빛 블러셔를 얹으면 차분한 데일리 메이크업이 돼요.\n입술 안쪽만 진하게 바르고 손가락으로 펴 주면 자연스러워요. #데일리메이크업 #립조합", array('photo-tints', 'photo-swatch', 'photo-lipstick'), 0.4, 188);
     $P['f3'] = bsns_seed_post('feed', 'grace', '스킨케어', '50대 피부, 크림은 손끝으로 두드려요', "문지르지 않고 약지로 톡톡 두드리면 다음 날 피부결이 달라요.\n나이 들수록 '덜 자극'이 답이더라고요. #안티에이징 #보습케어", array('photo-skincare-face'), 0.9, 302);
     $P['f4'] = bsns_seed_post('feed', 'minji', '네일', '이번 주말 셀프 네일 컬러 고르기', "후보는 다섯 가지! 가을이니까 버건디로 갈까 고민 중이에요 💅 #셀프네일", array('art-nail'), 1.4, 96);
@@ -295,8 +295,8 @@ function bsns_seed($say = null, $force = false)
         sql_query(" insert into {$g5['bsns_banner_table']} set bn_position = '$pos', bn_title = '" . sql_real_escape_string($title) . "', bn_desc = '" . sql_real_escape_string($desc) . "',
                     bn_image = '$rel', bn_link = '" . sql_real_escape_string($link) . "', bn_bg = '$bg', bn_order = '$order', bn_use = 1, bn_datetime = '" . G5_TIME_YMDHIS . "' ");
     };
-    $bn('banner-challenge', 'rail', '11월 보습 챌린지', '7일 기록하고 선물 받아 가세요', BSNS_URL . '/challenge.php?ch_id=' . $ch['ch_id'], '#391e40', 1);
-    $bn('', 'feed_top', '첫 글을 올리면 100포인트!', '사진 한 장과 나의 루틴을 소개해 주세요', G5_BBS_URL . '/write.php?bo_table=feed', '#a32e5a', 1);
+    $bn('banner-challenge', 'rail', '11월 보습 챌린지', '7일 기록하고 선물 받아 가세요', '/sns/challenge.php?ch_id=' . $ch['ch_id'], '#391e40', 1);
+    $bn('', 'feed_top', '첫 글을 올리면 100포인트!', '사진 한 장과 나의 루틴을 소개해 주세요', '/bbs/write.php?bo_table=feed', '#a32e5a', 1);
     $say('배너 2개');
 
     /* 신고(관리자 화면 확인용) */

@@ -207,7 +207,11 @@
             if (!r.ok) throw new Error(r.error || '불러오지 못했습니다.');
             var tmp = document.createElement('div'); tmp.innerHTML = r.html;
             var first = tmp.firstElementChild;
-            while (tmp.firstChild) feed.appendChild(tmp.firstChild);
+            // 이미 화면에 있는 글은 다시 붙이지 않는다(그사이 순위가 바뀌어도 중복 없이)
+            Array.prototype.slice.call(tmp.children).forEach(function (el) {
+              if (el.id && document.getElementById(el.id)) return;
+              feed.appendChild(el);
+            });
             bindMedia(feed);
             if (r.next) { more.dataset.feedMore = r.next; }
             else { more.remove(); io && io.disconnect(); }

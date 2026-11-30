@@ -10,6 +10,7 @@ $o = array(
     'q'      => cut_str(bsns_in('q', 'get', ''), 60, ''),
     'tag'    => cut_str(bsns_in('tag', 'get', ''), 50, ''),
     'offset' => max(0, bsns_int('offset', 'get', 0)),
+    'now'    => bsns_in('now', 'get', ''),
 );
 if (!in_array($o['tab'], array('recommended', 'popular', 'latest', 'following'), true)) $o['tab'] = 'latest';
 $mine = bsns_in('mine', 'get', '');
@@ -25,7 +26,7 @@ $has_more = count($rows) > $per;
 $cards = bsns_prepare_cards(array_slice($rows, 0, $per), $viewer);
 $next = '';
 if ($has_more) {
-    $q = array_filter(array('tab' => $o['tab'], 'ca' => $o['ca'], 'bo' => $o['bo'], 'author' => $o['author'], 'q' => $o['q'], 'tag' => $o['tag'], 'mine' => $mine), 'strlen');
+    $q = array_filter(array('tab' => $o['tab'], 'ca' => $o['ca'], 'bo' => $o['bo'], 'author' => $o['author'], 'q' => $o['q'], 'tag' => $o['tag'], 'mine' => $mine, 'now' => $o['now']), 'strlen');
     $q['offset'] = $o['offset'] + $per;
     $next = BSNS_URL . '/ajax/feed.php?' . http_build_query($q);
 }

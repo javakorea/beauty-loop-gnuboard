@@ -1,0 +1,30 @@
+/* 뷰티 SNS 관리자 화면 보조 스타일(그누보드 관리자 CSS 위에 얹는다) */
+.bsns-kpi { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0 20px; }
+.bsns-kpi div { background: #fff; border: 1px solid #e3e3ea; border-radius: 8px; padding: 12px 14px; }
+.bsns-kpi b { display: block; font-size: 22px; color: #391e40; }
+.bsns-kpi small { color: #777; }
+.bsns-kpi .warn b { color: #a32e5a; }
+.bsns-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.bsns-box { background: #fff; border: 1px solid #e3e3ea; border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+.bsns-box h2 { font-size: 15px; margin: 0 0 10px; }
+.bsns-bars { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; align-items: end; height: 150px; border-bottom: 1px solid #ddd; }
+.bsns-bars .col { display: flex; gap: 1px; align-items: end; height: 100%; }
+.bsns-bars i { display: block; flex: 1; min-height: 1px; border-radius: 2px 2px 0 0; }
+.bsns-bars .p { background: #a32e5a; } .bsns-bars .c { background: #e2b9c8; } .bsns-bars .m { background: #391e40; }
+.bsns-days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; font-size: 10px; color: #888; text-align: center; margin-top: 3px; }
+.bsns-legend { font-size: 12px; color: #666; margin-top: 6px; }
+.bsns-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 10px; vertical-align: -1px; }
+.bsns-hbar { display: grid; grid-template-columns: 110px 1fr 40px; gap: 8px; align-items: center; font-size: 12px; margin: 4px 0; }
+.bsns-hbar span { height: 10px; background: #f3d3df; border-radius: 5px; overflow: hidden; }
+.bsns-hbar span i { display: block; height: 100%; background: #a32e5a; }
+.bsns-badge { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 11px; background: #eee; color: #555; }
+.bsns-badge.blind { background: #3e2635; color: #fff; }
+.bsns-badge.open { background: #fde3ec; color: #a32e5a; }
+.bsns-badge.done { background: #e4f3e7; color: #2f6b3d; }
+.bsns-badge.reject { background: #eee; color: #777; }
+.bsns-preview { max-width: 420px; color: #444; }
+.bsns-preview small { display: block; color: #888; }
+.bsns-form th { width: 160px; }
+.bsns-form input[type=text], .bsns-form input[type=number], .bsns-form input[type=url], .bsns-form textarea, .bsns-form select { max-width: 100%; }
+.bsns-thumb { width: 96px; height: 54px; object-fit: cover; border-radius: 4px; background: #eee; }
+.bsns-env td { padding: 4px 8px; }
